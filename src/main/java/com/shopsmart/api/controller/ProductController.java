@@ -26,4 +26,10 @@ public class ProductController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @PostMapping
+public ResponseEntity<Product> createProduct(@RequestBody Product product) {
+    Product saved = productRepository.save(product);
+    return ResponseEntity.status(201).body(saved);
+}
 }
