@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/products")
@@ -28,7 +29,7 @@ public class ProductController {
     }
 
     @PostMapping
-public ResponseEntity<Product> createProduct(@RequestBody Product product) {
+public ResponseEntity<Product> createProduct(@Valid @RequestBody Product product) {
     Product saved = productRepository.save(product);
     return ResponseEntity.status(201).body(saved);
 }

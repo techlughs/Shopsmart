@@ -2,6 +2,8 @@ package com.shopsmart.api.controller;
 
 import com.shopsmart.api.model.User;
 import com.shopsmart.api.repository.UserRepository;
+import com.shopsmart.api.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +16,9 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private UserService userService;
 
     @GetMapping
     public List<User> getAllUsers() {
@@ -28,8 +33,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        User saved = userRepository.save(user);
+    public ResponseEntity<User> createUser(@Valid @RequestBody User user) {
+        User saved = userService.createUser(user);
         return ResponseEntity.status(201).body(saved);
     }
 }
